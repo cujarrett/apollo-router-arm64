@@ -25,8 +25,10 @@ RUN mkdir -p /dist/config /dist/schema \
 # can swap this in for the official image with no other change.
 FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
 ARG ROUTER_VERSION
+# Debian ships security fixes days before it rebuilds bookworm-slim.
 RUN useradd -m router \
-    && apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+    && apt-get update && apt-get upgrade -y \
+    && apt-get install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /dist
 COPY --from=build --chown=root:root /dist /dist
