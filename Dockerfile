@@ -3,7 +3,7 @@
 # renovate: datasource=github-releases depName=apollographql/router
 ARG ROUTER_VERSION=2.19.1
 
-FROM rust:1.100.0-slim-bookworm@sha256:bb875b0f8ce726053e259034848c471840e96bfe591fd52556178ae9a05e6126 AS build
+FROM rust:1.100.1-slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc AS build
 ARG ROUTER_VERSION
 # libprotobuf-dev holds google/protobuf/*.proto, which reports.proto imports.
 # Debian ships protoc without them.
