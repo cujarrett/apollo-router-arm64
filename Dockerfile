@@ -1,7 +1,7 @@
 # Apollo's router image aborts on a Raspberry Pi 5, whose kernel uses 16K pages.
 # jemalloc is compiled for 4K. Same source, same version, one build flag.
 # renovate: datasource=github-releases depName=apollographql/router
-ARG ROUTER_VERSION=2.19.1
+ARG ROUTER_VERSION=2.19.2
 
 FROM rust:1.100.1-slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc AS build
 ARG ROUTER_VERSION
